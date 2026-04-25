@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Buat Kamu 💌</title>
+    <style>
+        :root {
+            --warna-pink: #f48fb1;
+            --warna-pink-tua: #ad1457;
+            --warna-kertas: #ffffff;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .wrapper {
+            position: relative;
+            width: 200px;
+            height: 140px;
+        }
+
+        /* Badan utama amplop */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--warna-pink);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 2; /* Menutup surat di awal */
+            cursor: pointer;
+        }
+
+        /* Penutup atas amplop */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 80px solid var(--warna-pink-tua);
+            transform-origin: top;
+            transition: transform 0.4s ease;
+            z-index: 4; /* Paling depan */
+        }
+
+        /* Isi surat yang tersembunyi di dalam */
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            width: 180px;
+            height: 120px;
+            background-color: var(--warna-kertas);
+            border-radius: 5px;
+            padding: 15px;
+            box-sizing: border-box;
+            transition: transform 0.6s ease, z-index 0.6s;
+            z-index: 1; /* Di belakang amplop */
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* KETIKA DIBUKA (Ditambahkan lewat JS) */
+        .open .flap {
+            transform: rotateX(180deg);
+            z-index: 0; /* Pindah ke belakang setelah terbuka */
+        }
+
+        .open .letter {
+            transform: translateY(-90px);
+            z-index: 3; /* Naik ke atas dan pindah ke depan amplop */
+        }
+
+        /* Dekorasi Hati */
+        .heart {
+            position: absolute;
+            top: -45px; /* Nempel di ujung penutup */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 25px;
+            background-color: #ff1744;
+            clip-path: path('M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z');
+        }
+
+        h2 { font-size: 12px; margin: 0; color: #ad1457; }
+        p { font-size: 10px; margin-top: 8px; color: #444; }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper" id="envelope-wrapper" onclick="toggleEnvelope()">
+        <div class="letter">
+            <h2>To: Kakak</h2>
+            <p>so thank u for always being kind with me. thank u for always hearing my silly jokes thank u for treating me well. thank u for listening to my complaints even though u are actually tired. ily😍</p>
+        </div>
+        <div class="envelope"></div>
+        <div class="flap">
+            <div class="heart"></div>
+        </div>
+    </div>
+
+    <script>
+        function toggleEnvelope() {
+            const wrapper = document.getElementById('envelope-wrapper');
+            // Menambah/menghapus class 'open' saat di-klik
+            wrapper.classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>
